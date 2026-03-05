@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jekaterina Popova — Senior Talent Sourcer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0c;
+    --paper: #f5f0e8;
+    --warm: #c8a96e;
+    --muted: #7a756b;
+    --accent: #2c4a3e;
+    --light-line: #e0d8cc;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ── HEADER ── */
+  header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .header-left {
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid var(--ink);
+  }
+
+  .logo-mark {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-name {
+    font-size: clamp(56px, 8vw, 100px);
+    font-weight: 300;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--warm);
+  }
+
+  .hero-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .hero-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-tagline {
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.5;
+    font-style: italic;
+    max-width: 420px;
+    color: var(--ink);
+  }
+
+  .header-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--accent);
+  }
+
+  .header-right-inner {
+    padding: 60px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .globe-visual {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,169,110,0.3);
+    opacity: 0.6;
+  }
+
+  .globe-visual::before {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,169,110,0.2);
+  }
+
+  .globe-visual::after {
+    content: '';
+    position: absolute;
+    inset: 60px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,169,110,0.15);
+  }
+
+  .location-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .loc-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--warm);
+    border: 1px solid rgba(200,169,110,0.4);
+    padding: 6px 12px;
+    border-radius: 2px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .loc-tag:nth-child(1) { animation-delay: 0.1s; }
+  .loc-tag:nth-child(2) { animation-delay: 0.2s; }
+  .loc-tag:nth-child(3) { animation-delay: 0.3s; }
+  .loc-tag:nth-child(4) { animation-delay: 0.4s; }
+  .loc-tag:nth-child(5) { animation-delay: 0.5s; }
+  .loc-tag:nth-child(6) { animation-delay: 0.6s; }
+
+  .reach-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(200,169,110,0.5);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 20px 60px;
+    border-bottom: 1px solid var(--light-line);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-label::before {
+    content: attr(data-num);
+    color: var(--warm);
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-text {
+    padding: 80px 60px;
+    border-right: 1px solid var(--light-line);
+  }
+
+  .about-text p {
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  .about-text p:last-child { margin-bottom: 0; }
+
+  .about-stats {
+    padding: 80px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-content: start;
+  }
+
+  .stat-block {
+    border-top: 1px solid var(--light-line);
+    padding-top: 20px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .stat-num {
+    font-size: 52px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .stat-num span { color: var(--warm); }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* ── CAREER ROADMAP ── */
+  .roadmap-section {
+    padding: 80px 60px;
+  }
+
+  .roadmap-intro {
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--muted);
+    margin-bottom: 60px;
+    max-width: 560px;
+  }
+
+  .roadmap-track {
+    position: relative;
+  }
+
+  .roadmap-spine {
+    position: absolute;
+    left: 180px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--ink);
+  }
+
+  .roadmap-item {
+    display: grid;
+    grid-template-columns: 180px 40px 1fr;
+    align-items: start;
+    margin-bottom: 56px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .roadmap-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .roadmap-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    padding-top: 4px;
+    text-align: right;
+    padding-right: 30px;
+  }
+
+  .roadmap-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+
+  .node-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    flex-shrink: 0;
+    margin-top: 4px;
+    transition: background 0.3s ease;
+  }
+
+  .roadmap-item:hover .node-dot {
+    background: var(--warm);
+    border-color: var(--warm);
+  }
+
+  .roadmap-card {
+    padding: 0 0 0 30px;
+  }
+
+  .card-company {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 4px;
+  }
+
+  .card-role {
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .card-desc {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 16px;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .card-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border: 1px solid var(--light-line);
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  /* ── EXPERTISE ── */
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .expertise-col {
+    padding: 60px;
+    border-right: 1px solid var(--light-line);
+  }
+
+  .expertise-col:last-child { border-right: none; }
+
+  .expertise-icon {
+    font-size: 36px;
+    margin-bottom: 24px;
+  }
+
+  .expertise-name {
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 16px;
+    line-height: 1.1;
+  }
+
+  .expertise-name em {
+    font-style: italic;
+    color: var(--warm);
+  }
+
+  .expertise-desc {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .skill-list li {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .skill-list li::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--warm);
+    flex-shrink: 0;
+  }
+
+  /* ── APPROACH ── */
+  .approach-section {
+    padding: 80px 60px;
+  }
+
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 60px;
+  }
+
+  .principle {
+    padding: 40px;
+    border-right: 1px solid var(--light-line);
+    border-top: 1px solid var(--light-line);
+  }
+
+  .principle:nth-child(4n) { border-right: none; }
+
+  .p-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--warm);
+    margin-bottom: 20px;
+  }
+
+  .p-title {
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .p-title em { font-style: italic; color: var(--warm); }
+
+  .p-desc {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 50vh;
+  }
+
+  .contact-left {
+    padding: 80px 60px;
+    background: var(--accent);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .contact-heading {
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--paper);
+    letter-spacing: -0.01em;
+  }
+
+  .contact-heading em {
+    font-style: italic;
+    color: var(--warm);
+  }
+
+  .contact-sub {
+    font-size: 18px;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(245,240,232,0.6);
+    max-width: 360px;
+    line-height: 1.6;
+  }
+
+  .contact-right {
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+  }
+
+  .contact-item {
+    border-top: 1px solid var(--light-line);
+    padding-top: 24px;
+  }
+
+  .contact-item-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 8px;
+  }
+
+  .contact-item-value {
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--ink);
+  }
+
+  .contact-item-value a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--light-line);
+    transition: border-color 0.2s ease;
+  }
+
+  .contact-item-value a:hover { border-color: var(--warm); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .footer-nortal {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-name { animation: fadeUp 0.8s ease 0.1s both; }
+  .hero-tagline { animation: fadeUp 0.8s ease 0.3s both; }
+  .hero-title { animation: fadeUp 0.8s ease 0.2s both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    header, .about-grid, .contact-section {
+      grid-template-columns: 1fr;
+    }
+    .header-left { border-right: none; border-bottom: 1px solid var(--ink); }
+    .header-right { min-height: 50vh; }
+    .about-text { border-right: none; border-bottom: 1px solid var(--light-line); }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .expertise-col { border-right: none; border-bottom: 1px solid var(--light-line); }
+    .principles { grid-template-columns: 1fr 1fr; }
+    .contact-left { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .section-label, .roadmap-section, .approach-section,
+    .contact-right, .contact-left { padding-left: 30px; padding-right: 30px; }
+    .about-text, .about-stats { padding: 50px 30px; }
+    .header-left { padding: 40px 30px; }
+    .roadmap-spine { left: 120px; }
+    .roadmap-item { grid-template-columns: 120px 40px 1fr; }
+    footer { padding: 20px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="header-left">
+    <div class="logo-mark">Portfolio — 2025</div>
+    <div class="hero-name">Jekate<em>rina</em><br>Popova</div>
+    <div class="hero-bottom">
+      <div class="hero-title">Senior Talent Sourcer · Nortal</div>
+      <p class="hero-tagline">I attract, engage, and place the technical and executive talent who build things that matter — for governments, hospitals, and platforms used by a billion people.</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="globe-visual"></div>
+    <div class="header-right-inner">
+      <div class="reach-label">Global Reach</div>
+      <div class="location-tags">
+        <span class="loc-tag">Estonia</span>
+        <span class="loc-tag">Finland</span>
+        <span class="loc-tag">Poland</span>
+        <span class="loc-tag">Lithuania</span>
+        <span class="loc-tag">Germany</span>
+        <span class="loc-tag">UAE</span>
+        <span class="loc-tag">Americas</span>
+        <span class="loc-tag">MEA</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ── ABOUT ── -->
+<section>
+  <div class="section-label" data-num="01">About</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Recruiting isn't filling seats. It's understanding what a team actually needs — then finding the person who fills that gap before the team knows they're missing them.</p>
+      <p>I source across borders, time zones, and disciplines. My background is technical enough to speak with engineers honestly, and strategic enough to work as a true business partner to hiring managers.</p>
+      <p>At Nortal, I hire people who want their work to reach millions. That specificity attracts a different kind of candidate.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-block">
+        <div class="stat-num">200<span>+</span></div>
+        <div class="stat-label">Tech roles filled (Java, Data, AI, Architects)</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">50<span>+</span></div>
+        <div class="stat-label">Executive hires (CFO, COO, Sales Dir, HoE)</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">8<span>+</span></div>
+        <div class="stat-label">Countries hiring across</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">1<span>B+</span></div>
+        <div class="stat-label">People impacted by Nortal projects</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CAREER ROADMAP ── -->
+<section>
+  <div class="section-label" data-num="02">Career Roadmap</div>
+  <div class="roadmap-section">
+    <p class="roadmap-intro">A product roadmap of my career — not a list of titles, but a progression of impact.</p>
+    <div class="roadmap-track">
+      <div class="roadmap-spine"></div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-date">2021 — Present</div>
+        <div class="roadmap-node"><div class="node-dot"></div></div>
+        <div class="roadmap-card">
+          <div class="card-company">Nortal</div>
+          <div class="card-role">Senior Talent Sourcer</div>
+          <div class="card-desc">End-to-end ownership of talent acquisition — from proactive sourcing to full-cycle recruitment. Part of the iCIMS integration team and administrator across all recruitment tooling. Delivered 200+ technical hires across Java, Data, AI/ML, Cloud, and all architecture disciplines. Also led 50+ executive-level searches including CFO, COO, Sales Directors, and Heads of Engineering. Hiring across 8+ countries globally.</div>
+          <div class="card-tags">
+            <span class="card-tag">iCIMS Integration</span>
+            <span class="card-tag">All Tools Admin</span>
+            <span class="card-tag">Full-Cycle Recruitment</span>
+            <span class="card-tag">Java · Data · AI · Architects</span>
+            <span class="card-tag">Executive Search</span>
+            <span class="card-tag">CFO · COO · Sales Dir · HoE</span>
+            <span class="card-tag">Global · 8+ Countries</span>
+            <span class="card-tag">#NortalNomad</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-date">2019 — 2021</div>
+        <div class="roadmap-node"><div class="node-dot"></div></div>
+        <div class="roadmap-card">
+          <div class="card-company">Talent Acquisition</div>
+          <div class="card-role">Tech Recruiter</div>
+          <div class="card-desc">Full-cycle recruiting for software engineering and product roles. Developed sourcing discipline — treating every search as a research problem, not a keyword hunt. Built frameworks for evaluating passive candidates.</div>
+          <div class="card-tags">
+            <span class="card-tag">Full-Cycle Recruiting</span>
+            <span class="card-tag">Candidate Experience</span>
+            <span class="card-tag">Boolean Search</span>
+            <span class="card-tag">Engineering Roles</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-date">2017 — 2019</div>
+        <div class="roadmap-node"><div class="node-dot"></div></div>
+        <div class="roadmap-card">
+          <div class="card-company">Early Career</div>
+          <div class="card-role">Recruitment Coordinator</div>
+          <div class="card-desc">Started with operations and coordination — learned the full hiring lifecycle from the inside. Discovered that the most valuable part of recruitment wasn't process: it was people reading.</div>
+          <div class="card-tags">
+            <span class="card-tag">Coordination</span>
+            <span class="card-tag">Hiring Process</span>
+            <span class="card-tag">Candidate Relations</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERTISE ── -->
+<section>
+  <div class="section-label" data-num="03">Areas of Expertise</div>
+  <div class="expertise-grid">
+    <div class="expertise-col">
+      <div class="expertise-icon">⬡</div>
+      <div class="expertise-name">Technical <em>Hiring</em></div>
+      <div class="expertise-desc">200+ placements across the full engineering spectrum — from senior developers to the most complex architecture roles. I speak the language engineers actually use.</div>
+      <ul class="skill-list">
+        <li>Java & Backend Engineering</li>
+        <li>Data & Cloud Architecture</li>
+        <li>AI / ML Specialists</li>
+        <li>Solution & Enterprise Architects</li>
+        <li>QA, Platform & Cybersecurity</li>
+      </ul>
+    </div>
+    <div class="expertise-col">
+      <div class="expertise-icon">◈</div>
+      <div class="expertise-name">Executive <em>Search</em></div>
+      <div class="expertise-desc">50+ C-suite and leadership hires. I run executive searches with the rigour and discretion they require — mapping markets, engaging passively, closing with confidence.</div>
+      <ul class="skill-list">
+        <li>CFO · COO · CTO</li>
+        <li>Sales Directors & VPs</li>
+        <li>Head of Engineering</li>
+        <li>Product & Delivery Leadership</li>
+        <li>Board-level talent mapping</li>
+      </ul>
+    </div>
+    <div class="expertise-col">
+      <div class="expertise-icon">◎</div>
+      <div class="expertise-name">Tools & <em>Systems</em></div>
+      <div class="expertise-desc">Not just a user — an owner. I'm part of the iCIMS integration team and admin across all recruitment tooling. I build the infrastructure that makes sourcing scalable.</div>
+      <ul class="skill-list">
+        <li>iCIMS — Integration & Admin</li>
+        <li>ATS configuration & optimization</li>
+        <li>Sourcing tech stack management</li>
+        <li>Recruitment workflow design</li>
+        <li>Data & reporting setup</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── APPROACH ── -->
+<section>
+  <div class="section-label" data-num="04">How I Work</div>
+  <div class="approach-section">
+    <p style="font-size:22px; font-weight:300; font-style:italic; color:var(--muted); max-width:600px;">Four principles that guide every search, every conversation, every hire.</p>
+    <div class="principles">
+      <div class="principle">
+        <div class="p-num">01</div>
+        <div class="p-title">Proactive <em>over</em> reactive</div>
+        <div class="p-desc">I don't wait for candidates to apply. The best engineers are rarely looking. I find them, build trust, and stay in touch long before a role opens.</div>
+      </div>
+      <div class="principle">
+        <div class="p-num">02</div>
+        <div class="p-title">Specific <em>over</em> generic</div>
+        <div class="p-desc">A job post that could apply to anyone attracts no one worth having. I match language and framing to the actual person I'm trying to reach.</div>
+      </div>
+      <div class="principle">
+        <div class="p-num">03</div>
+        <div class="p-title">Honest <em>over</em> polished</div>
+        <div class="p-desc">Candidates can smell marketing. I tell them exactly what the role is, what makes it hard, and why it's still worth it. That's what earns referrals.</div>
+      </div>
+      <div class="principle">
+        <div class="p-num">04</div>
+        <div class="p-title">Impact <em>over</em> output</div>
+        <div class="p-desc">Placements are output. The measure that matters is whether the hire works — for the team, the candidate, and the product they're building together.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section>
+  <div class="section-label" data-num="05">Get in Touch</div>
+  <div class="contact-section">
+    <div class="contact-left">
+      <div class="contact-heading">Let's talk<br><em>talent.</em></div>
+      <p class="contact-sub">Whether you're a candidate exploring your next move, or a hiring manager who needs a strategic partner — I'm direct, I'm warm, and I reply fast.</p>
+    </div>
+    <div class="contact-right">
+      <div class="contact-item">
+        <div class="contact-item-label">LinkedIn</div>
+        <div class="contact-item-value"><a href="https://www.linkedin.com/in/jekaterina-popova/" target="_blank">linkedin.com/in/jekaterina-popova</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Company</div>
+        <div class="contact-item-value"><a href="https://nortal.com" target="_blank">Nortal — nortal.com</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Based in</div>
+        <div class="contact-item-value">Tallinn, Estonia · Hiring globally</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Specialisms</div>
+        <div class="contact-item-value" style="font-size:16px; line-height:1.7; font-style:italic; color:var(--muted);">Java · Cloud · Data · AI/ML · QA · Platform Engineering · Cybersecurity</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">© Jekaterina Popova · 2025</div>
+  <div class="footer-nortal">Senior Talent Sourcer · Nortal</div>
+</footer>
+
+<script>
+  // Scroll-triggered roadmap items
+  const items = document.querySelectorAll('.roadmap-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 120);
+      }
+    });
+  }, { threshold: 0.1 });
+  items.forEach(item => observer.observe(item));
+</script>
+
+</body>
+</html>
